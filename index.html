@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista — Итальянский ресторан с видом на город</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #f4e9d4;
+            --burgundy: #8b0000;
+            --burgundy-light: #a52a2a;
+            --dark: #1a1a1a;
+            --dark-light: #2d2d2d;
+            --light: #f8f5f0;
+            --cream: #f5f1e6;
+            --taupe: #8a7f70;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--taupe);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        .accent {
+            color: var(--gold);
+        }
+
+        .accent-red {
+            color: var(--burgundy);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background-color: var(--burgundy);
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--gold);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 20px 50px;
+            font-size: 16px;
+        }
+
+        /* Хедер */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .reserve-btn {
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 12px 28px;
+            font-weight: 600;
+        }
+
+        .reserve-btn:hover {
+            background-color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            font-weight: 400;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* О ресторане */
+        .about-section {
+            background-color: var(--cream);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background-color: var(--burgundy);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+
+        .experience-number {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Меню */
+        .menu-section {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .menu-section .section-title h2 {
+            color: white;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-category {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .category-title i {
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .menu-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .menu-item-price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .menu-item-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .menu-item-badge {
+            display: inline-block;
+            background-color: var(--burgundy);
+            color: white;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Шеф-повар */
+        .chef-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chef-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .chef-image {
+            position: relative;
+        }
+
+        .chef-img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .chef-signature {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 200px;
+            opacity: 0.8;
+        }
+
+        /* Галерея */
+        .gallery-section {
+            background-color: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            border-radius: 5px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Бронирование */
+        .reservation-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+        }
+
+        .reservation-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .reservation-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+            padding-right: 45px;
+        }
+
+        /* Контакты */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            padding: 40px;
+            background-color: var(--cream);
+            border-radius: 5px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--burgundy);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .hours-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .hours-table td {
+            padding: 12px 0;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h4:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links,
+            .header-actions {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .about-container,
+            .chef-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .experience-badge {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                margin-top: 30px;
+                display: inline-block;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservation-form {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .hero-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .menu-category {
+                padding: 30px 20px;
+            }
+            
+            .contact-info {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                Bella <span>Vista</span>
+            </a>
+            
+            <nav>
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#about">О нас</a>
+                    <a href="#menu">Меню</a>
+                    <a href="#chef">Шеф-повар</a>
+                    <a href="#gallery">Галерея</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="tel:+74951234567" style="color: white; text-decoration: none; font-weight: 500;">
+                    <i class="fas fa-phone"></i> +7 (495) 123-45-67
+                </a>
+                <a href="#reservation" class="btn reserve-btn">Забронировать столик</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-subtitle">С 1998 года</span>
+                <h1>Искусство <span>итальянской</span> кухни</h1>
+                <p>Авторские блюда от шеф-повара, изысканная атмосфера и панорамный вид на город. Идеальное место для особенных моментов.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-large">Посмотреть меню</a>
+                    <a href="#reservation" class="btn btn-outline btn-large">Забронировать столик</a>
+                </div>
+                
+                <div class="hero-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Ежедневно</h4>
+                            <p>12:00 - 23:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Москва, Пресненская наб.</h4>
+                            <p>Панорамный вид на Москву-Сити</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-wine-glass-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Винная карта</h4>
+                            <p>Более 200 позиций</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О ресторане -->
+    <section id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Интерьер ресторана" class="about-img">
+                    <div class="experience-badge">
+                        <span class="experience-number">25+</span>
+                        лет на рынке
+                    </div>
+                </div>
+                
+                <div class="about-content fade-in">
+                    <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                        <h2>Наша <span class="accent">история</span></h2>
+                    </div>
+                    
+                    <p>Bella Vista — это больше чем ресторан. Это место, где традиции итальянской кухни встречаются с современным подходом к гастрономии.</p>
+                    
+                    <p>Наш шеф-повар, обучавшийся в Италии, создает уникальные блюда, сочетающие аутентичные рецепты и сезонные локальные продукты.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h4>Свежие продукты</h4>
+                            <p>Ежедневные поставки от местных фермеров</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-wine-bottle"></i>
+                            </div>
+                            <h4>Винный погреб</h4>
+                            <p>Эксклюзивная коллекция итальянских вин</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <h4>Живая музыка</h4>
+                            <p>По вечерам пятницы и субботы</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h4>Веранда с видом</h4>
+                            <p>Летняя терраса на 50 человек</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наше <span class="accent">меню</span></h2>
+                <p>Шеф-повар создает каждое блюдо как произведение искусства</p>
+            </div>
+            
+            <div class="menu-tabs fade-in">
+                <button class="tab-btn active" data-tab="all">Все</button>
+                <button class="tab-btn" data-tab="starters">Закуски</button>
+                <button class="tab-btn" data-tab="pasta">Паста</button>
+                <button class="tab-btn" data-tab="main">Основное</button>
+                <button class="tab-btn" data-tab="desserts">Десерты</button>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Закуски -->
+                <div class="menu-category fade-in" data-category="starters">
+                    <div class="category-title">
+                        <i class="fas fa-cheese"></i>
+                        <h3>Закуски & Антипасти</h3>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Брускетта с томатами</div>
+                            <div class="menu-item-price">890 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Хрустящий хлеб с помидорами черри, базиликом и оливковым маслом первого отжима
+                        </div>
+                        <span class="menu-item-badge">Хит сезона</span>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Карпаччо из говядины</div>
+                            <div class="menu-item-price">1 250 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Тонко нарезанная говядина с рукколой, пармезаном и трюфельным маслом
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Морепродукты в лимонном соусе</div>
+                            <div class="menu-item-price">1 650 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Креветки, кальмары и мидии в соусе из белого вина, лимона и чеснока
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Паста -->
+                <div class="menu-category fade-in" data-category="pasta">
+                    <div class="category-title">
+                        <i class="fas fa-pasta"></i>
+                        <h3>Паста & Ризотто</h3>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Карбонара</div>
+                            <div class="menu-item-price">950 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Спагетти с панчеттой, яичным соусом, пармезаном и черным перцем
+                        </div>
+                        <span class="menu-item-badge">Фирменное блюдо</span>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Трюфельное ризотто</div>
+                            <div class="menu-item-price">1 450 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Арборио с лесными грибами, пармезаном и черным трюфелем
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Лазанья Болоньезе</div>
+                            <div class="menu-item-price">1 150 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Слои пасты с мясным соусом, бешамель и сыром моцарелла
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Основное -->
+                <div class="menu-category fade-in" data-category="main">
+                    <div class="category-title">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <h3>Основные блюда</h3>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Филе-миньон</div>
+                            <div class="menu-item-price">2 450 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Говяжья вырезка с овощным рататуем и красным винным соусом
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Морской окунь в солевой корочке</div>
+                            <div class="menu-item-price">1 850 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            Целая рыба, запеченная в гималайской соли с травами и лимоном
+                        </div>
+                        <span class="menu-item-badge">Новинка</span>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Утиная грудка</div>
+                            <div class="menu-item-price">1 750 ₽</div>
+                        </div>
+                        <div class="menu-item-description">
+                            С хрустящей кожей, пюре из сельдерея и апельсиновым соусом
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Шеф-повар -->
+    <section class="chef-section" id="chef">
+        <div class="container">
+            <div class="chef-container">
+                <div class="chef-content fade-in">
+                    <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                        <h2>Наш <span class="accent">шеф-повар</span></h2>
+                    </div>
+                    
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Антонио Росси</h3>
+                    <p style="font-style: italic; color: var(--taupe); margin-bottom: 30px;">
+                        "Кулинария — это не просто приготовление пищи. Это способ рассказать историю, передать эмоции и создать воспоминания."
+                    </p>
+                    
+                    <p>Антонио родился в Неаполе и с детства помогал своей бабушке на кухне. Обучался в лучших кулинарных школах Италии, работал в ресторанах Милана и Флоренции.</p>
+                    
+                    <p>В 2010 году переехал в Москву и возглавил кухню Bella Vista. Его философия — использовать только сезонные продукты и традиционные техники приготовления.</p>
+                    
+                    <div style="margin-top: 40px;">
+                        <h4 style="margin-bottom: 20px;">Награды:</h4>
+                        <ul style="list-style: none;">
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-award" style="color: var(--gold);"></i>
+                                Золотая вилка 2022
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-award" style="color: var(--gold);"></i>
+                                Лучший шеф-повар Москвы 2021
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-award" style="color: var(--gold);"></i>
+                                Мишленовская звезда 2019
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="chef-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Шеф-повар Антонио Росси" class="chef-img">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Signature_of_Antonio_Rossi.svg/800px-Signature_of_Antonio_Rossi.svg.png" alt="Подпись шефа" class="chef-signature">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наша <span class="accent">галерея</span></h2>
+                <p>Погрузитесь в атмосферу нашего ресторана</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Интерьер">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Главный зал</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Пицца">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Домашняя пицца</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Стейк">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Стейк Рибай</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Салат">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Свежие салаты</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Десерт">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Тирамису</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бар">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Винный бар</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section class="reservation-section" id="reservation">
+        <div class="container">
+            <div class="reservation-container">
+                <div class="section-title fade-in">
+                    <h2>Забронировать <span class="accent">столик</span></h2>
+                    <p>Оставьте заявку, и мы свяжемся с вами для подтверждения</p>
+                </div>
+                
+                <div class="reservation-form fade-in">
+                    <form id="reservationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Имя *</label>
+                                <input type="text" id="name" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Дата *</label>
+                                <input type="date" id="date" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="time">Время *</label>
+                                <select id="time" class="form-control" required>
+                                    <option value="">Выберите время</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="21:00">21:00</option>
+                                    <option value="22:00">22:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guests">Количество гостей *</label>
+                                <select id="guests" class="form-control" required>
+                                    <option value="">Выберите количество</option>
+                                    <option value="1">1 человек</option>
+                                    <option value="2">2 человека</option>
+                                    <option value="3">3 человека</option>
+                                    <option value="4">4 человека</option>
+                                    <option value="5">5 человек</option>
+                                    <option value="6">6 человек</option>
+                                    <option value="7">7 человек</option>
+                                    <option value="8">8 человек</option>
+                                    <option value="9">9+ человек</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="occasion">Повод</label>
+                                <select id="occasion" class="form-control">
+                                    <option value="">Без повода</option>
+                                    <option value="birthday">День рождения</option>
+                                    <option value="anniversary">Юбилей</option>
+                                    <option value="date">Романтический ужин</option>
+                                    <option value="business">Деловой обед</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Особые пожелания</label>
+                            <textarea id="message" class="form-control" rows="3" placeholder="Аллергии, предпочтения по месту..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-large" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-calendar-check"></i> Забронировать столик
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h3 style="font-family: 'Playfair Display'; margin-bottom: 30px; font-size: 2rem;">Контакты</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>Москва, Пресненская набережная, 12<br>ТЦ "Афимолл Сити", 3 этаж</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+7 (495) 123-45-67<br>+7 (999) 987-65-43</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>reservations@bellavista.ru<br>info@bellavista.ru</p>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 40px;">Часы работы</h4>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Понедельник - Четверг</td>
+                            <td>12:00 - 23:00</td>
+                        </tr>
+                        <tr>
+                            <td>Пятница - Суббота</td>
+                            <td>12:00 - 00:00</td>
+                        </tr>
+                        <tr>
+                            <td>Воскресенье</td>
+                            <td>12:00 - 22:00</td>
+                        </tr>
+                        <tr>
+                            <td>Кухня работает до</td>
+                            <td>22:30</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="map-container fade-in">
+                    <div style="width: 100%; height: 500px; background-color: var(--cream); border-radius: 5px; overflow: hidden; position: relative;">
+                        <!-- Здесь будет карта -->
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                            <div style="text-align: center; padding: 20px;">
+                                <i class="fas fa-map-marker-alt" style="font-size: 60px; color: var(--burgundy); margin-bottom: 20px;"></i>
+                                <h4>Карта расположения</h4>
+                                <p>Москва, Пресненская набережная, 12</p>
+                                <p style="margin-top: 20px; font-size: 14px; color: var(--taupe);">В реальном сайте здесь будет интегрирована карта Google/Yandex</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 20px; display: inline-block;">
+                        Bella <span>Vista</span>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 30px; font-size: 14px;">
+                        Итальянский ресторан с панорамным видом на Москву-Сити. Авторская кухня, живая музыка и исключительный сервис.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <div class="footer-links">
+                        <a href="#home">Главная</a>
+                        <a href="#about">О ресторане</a>
+                        <a href="#menu">Меню</a>
+                        <a href="#chef">Шеф-повар</a>
+                        <a href="#gallery">Галерея</a>
+                        <a href="#reservation">Бронирование</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Меню</h4>
+                    <div class="footer-links">
+                        <a href="#">Закуски</a>
+                        <a href="#">Паста и ризотто</a>
+                        <a href="#">Основные блюда</a>
+                        <a href="#">Десерты</a>
+                        <a href="#">Винная карта</a>
+                        <a href="#">Безалкогольные напитки</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Подписка</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; font-size: 14px;">
+                        Подпишитесь на рассылку, чтобы первыми узнавать о специальных предложениях и мероприятиях.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="email" placeholder="Ваш email" style="flex: 1; padding: 12px; background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: white; border-radius: 2px;">
+                        <button class="btn" style="padding: 12px 20px;">→</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Bella Vista. Все права защищены.</p>
+                <p style="margin-top: 10px; font-size: 12px;">Сайт создан как демо для портфолио на Kwork</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Фильтрация меню
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Добавляем активный класс текущей кнопке
+                this.classList.add('active');
+                
+                const tab = this.getAttribute('data-tab');
+                const categories = document.querySelectorAll('.menu-category');
+                
+                categories.forEach(category => {
+                    const categoryType = category.getAttribute('data-category');
+                    
+                    if (tab === 'all' || tab === categoryType) {
+                        category.style.display = 'block';
+                        setTimeout(() => {
+                            category.style.opacity = '1';
+                            category.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        category.style.opacity = '0';
+                        category.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            category.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Форма бронирования
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            
+            // Форматирование даты
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                day: 'numeric',
+                month: 'long',
+                weekday: 'long'
+            });
+            
+            // Имитация отправки
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Бронирование...';
+            btn.disabled = true;
+            
+            // Создание уведомления
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--gold);
+                color: var(--dark);
+                padding: 25px 30px;
+                border-radius: 5px;
+                box-shadow: var(--shadow-hover);
+                z-index: 10000;
+                transform: translateX(400px);
+                transition: transform 0.5s ease;
+                max-width: 350px;
+                border-left: 5px solid var(--burgundy);
+            `;
+            
+            setTimeout(() => {
+                notification.innerHTML = `
+                    <h4 style="margin-bottom: 15px; font-family: 'Playfair Display';">Бронирование подтверждено!</h4>
+                    <div style="font-size: 14px;">
+                        <p><strong>${name}</strong>, спасибо за бронирование!</p>
+                        <p style="margin-top: 10px;">Мы ожидаем вас <strong>${formattedDate}</strong> в <strong>${time}</strong></p>
+                        <p>Количество гостей: <strong>${guests}</strong></p>
+                        <p style="margin-top: 15px; font-size: 13px; color: rgba(0,0,0,0.7);">Мы позвоним вам для подтверждения.</p>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                // Анимация появления
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Очистка формы
+                this.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+                
+                // Удаление уведомления через 8 секунд
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 8000);
+                
+            }, 1500);
+        });
+        
+        // Установка минимальной даты для формы
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            // Форматирование даты в YYYY-MM-DD
+            const formatDate = (date) => {
+                return date.toISOString().split('T')[0];
+            };
+            
+            document.getElementById('date').min = formatDate(tomorrow);
+            
+            // Установка даты на завтра по умолчанию
+            document.getElementById('date').value = formatDate(tomorrow);
+            
+            // Установка времени на 19:00 по умолчанию
+            document.getElementById('time').value = '19:00';
+            
+            // Установка количества гостей на 2 по умолчанию
+            document.getElementById('guests').value = '2';
+        });
+        
+        // Анимация появления при скролле
+        function checkFadeIn() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const headerActions = document.querySelector('.header-actions');
+            const icon = this.querySelector('i');
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                headerActions.style.display = 'none';
+                icon.className = 'fas fa-bars';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'var(--dark)';
+                navLinks.style.padding = '30px';
+                navLinks.style.gap = '25px';
+                navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+                
+                headerActions.style.display = 'flex';
+                headerActions.style.position = 'absolute';
+                headerActions.style.top = 'calc(100% + 250px)';
+                headerActions.style.left = '0';
+                headerActions.style.width = '100%';
+                headerActions.style.backgroundColor = 'var(--dark)';
+                headerActions.style.padding = '20px 30px';
+                headerActions.style.justifyContent = 'center';
+                headerActions.style.alignItems = 'center';
+                headerActions.style.flexDirection = 'column';
+                headerActions.style.gap = '20px';
+                
+                icon.className = 'fas fa-times';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const targetElement = document.querySelector(href);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Закрытие мобильного меню
+                    const navLinks = document.querySelector('.nav-links');
+                    const headerActions = document.querySelector('.header-actions');
+                    const menuBtn = document.querySelector('.mobile-menu-btn i');
+                    
+                    if (navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                        headerActions.style.display = 'none';
+                        menuBtn.className = 'fas fa-bars';
+                    }
+                }
+            });
+        });
+        
+        // Изменение хедера при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(26, 26, 26, 0.98)';
+                header.style.padding = '15px 0';
+            } else {
+                header.style.backgroundColor = 'rgba(26, 26, 26, 0.95)';
+                header.style.padding = '25px 0';
+            }
+        });
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            checkFadeIn();
+            window.addEventListener('scroll', checkFadeIn);
+        });
+    </script>
+</body>
+</html>
